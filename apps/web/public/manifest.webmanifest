@@ -1,0 +1,15 @@
+{
+  "id": "/kilau/",
+  "name": "Kilau Photo Editor",
+  "short_name": "Kilau",
+  "description": "Free, private, open-source photo editor.",
+  "start_url": "/kilau/",
+  "scope": "/kilau/",
+  "display": "standalone",
+  "background_color": "#10100f",
+  "theme_color": "#10100f",
+  "lang": "id",
+  "icons": [
+    { "src": "/kilau/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
