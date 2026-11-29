@@ -31,7 +31,7 @@ export default function App() {
   const [imageSize, setImageSize] = useState({ width: 0, height: 0 });
   const [history, setHistory] = useState<EditState[]>([initialEdit]);
   const [historyIndex, setHistoryIndex] = useState(0);
-  const [showOriginal, setShowOriginal] = useState(false);
+  const [showAsli, setShowAsli] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -49,7 +49,7 @@ export default function App() {
     const updated = { ...edit, ...next };
     setHistory((current) => [...current.slice(0, historyIndex + 1), updated]);
     setHistoryIndex((current) => current + 1);
-    setShowOriginal(false);
+    setShowAsli(false);
   }
 
   function onChooseFile(file?: File) {
@@ -66,7 +66,7 @@ export default function App() {
     setFileName(file.name);
     setHistory([initialEdit]);
     setHistoryIndex(0);
-    setShowOriginal(false);
+    setShowAsli(false);
   }
 
   function rotate(direction: 90 | -90) {
@@ -158,9 +158,9 @@ export default function App() {
       {!imageUrl ? (
         <section className="welcome">
           <div className="welcome-copy">
-            <p className="eyebrow">FREE • OPEN SOURCE • PRIVATE</p>
-            <h1>Make every<br /><em>moment glow.</em></h1>
-            <p className="intro">Editor foto sederhana yang bekerja langsung di browser. Tidak perlu akun, tidak perlu unggah foto, dan gratis digunakan.</p>
+            <p className="eyebrow">GRATIS • OPEN SOURCE • PRIVAT</p>
+            <h1>Buat setiap<br /><em>momen bersinar.</em></h1>
+            <p className="intro">Editor foto sederhana yang bekerja langsung di browser. Tanpa akun, tanpa unggah foto, dan gratis digunakan.</p>
             <button className="primary-button" onClick={() => fileInputRef.current?.click()}>＋ Pilih foto</button>
             <p className="file-hint">JPG, PNG, WebP · Foto tetap di perangkatmu</p>
           </div>
@@ -177,7 +177,7 @@ export default function App() {
             <div className="workspace-heading">
               <div>
                 <p className="eyebrow">WORKSPACE</p>
-                <h1>Edit your photo<span>.</span></h1>
+                <h1>Edit fotomu<span>.</span></h1>
                 <p className="file-meta">{fileName} · {imageSize.width} × {imageSize.height}px</p>
               </div>
               <div className="history-actions">
@@ -193,22 +193,22 @@ export default function App() {
                   alt="Preview foto yang sedang diedit"
                   onLoad={(event) => setImageSize({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight })}
                   style={{
-                    filter: showOriginal ? 'none' : filter,
+                    filter: showAsli ? 'none' : filter,
                     transform: `rotate(${edit.rotation}deg)`,
                   }}
                 />
               </div>
               <button
-                className={`compare-button ${showOriginal ? 'active' : ''}`}
-                aria-pressed={showOriginal}
-                onPointerDown={() => setShowOriginal(true)}
-                onPointerUp={() => setShowOriginal(false)}
-                onPointerLeave={() => setShowOriginal(false)}
-                onBlur={() => setShowOriginal(false)}
-                onKeyDown={(event) => { if (event.key === ' ' || event.key === 'Enter') setShowOriginal(true); }}
-                onKeyUp={() => setShowOriginal(false)}
+                className={`compare-button ${showAsli ? 'active' : ''}`}
+                aria-pressed={showAsli}
+                onPointerDown={() => setShowAsli(true)}
+                onPointerUp={() => setShowAsli(false)}
+                onPointerLeave={() => setShowAsli(false)}
+                onBlur={() => setShowAsli(false)}
+                onKeyDown={(event) => { if (event.key === ' ' || event.key === 'Enter') setShowAsli(true); }}
+                onKeyUp={() => setShowAsli(false)}
               >
-                {showOriginal ? 'Original' : 'Tahan untuk membandingkan'}
+                {showAsli ? 'Asli' : 'Tahan untuk membandingkan'}
               </button>
             </div>
             <div className="workspace-bottom">
@@ -220,35 +220,35 @@ export default function App() {
 
           <aside className="controls-panel">
             <div className="panel-heading">
-              <div><p className="eyebrow">ADJUSTMENTS</p><h2>Penyesuaian</h2></div>
+              <div><p className="eyebrow">PENYESUAIAN</p><h2>Penyesuaian</h2></div>
               <button className="text-button reset-button" onClick={() => applyEdit(initialEdit)}>Reset</button>
             </div>
             <div className="control-group">
-              <label htmlFor="brightness">Brightness <output>{edit.brightness}%</output></label>
+              <label htmlFor="brightness">Kecerahan <output>{edit.brightness}%</output></label>
               <input id="brightness" type="range" min="0" max="200" value={edit.brightness} onChange={(event) => applyEdit({ brightness: Number(event.target.value) })} />
             </div>
             <div className="control-group">
-              <label htmlFor="contrast">Contrast <output>{edit.contrast}%</output></label>
+              <label htmlFor="contrast">Kontras <output>{edit.contrast}%</output></label>
               <input id="contrast" type="range" min="0" max="200" value={edit.contrast} onChange={(event) => applyEdit({ contrast: Number(event.target.value) })} />
             </div>
             <div className="control-group">
-              <label htmlFor="saturation">Saturation <output>{edit.saturation}%</output></label>
+              <label htmlFor="saturation">Saturasi <output>{edit.saturation}%</output></label>
               <input id="saturation" type="range" min="0" max="200" value={edit.saturation} onChange={(event) => applyEdit({ saturation: Number(event.target.value) })} />
             </div>
             <div className="control-group">
-              <label htmlFor="warmth">Warmth <output>{edit.warmth > 0 ? '+' : ''}{edit.warmth}</output></label>
+              <label htmlFor="warmth">Temperatur <output>{edit.warmth > 0 ? '+' : ''}{edit.warmth}</output></label>
               <input id="warmth" type="range" min="-100" max="100" value={edit.warmth} onChange={(event) => applyEdit({ warmth: Number(event.target.value) })} />
             </div>
             <div className="panel-divider" />
             <div className="tool-section">
-              <p className="tool-label">ROTATE</p>
+              <p className="tool-label">ROTASI</p>
               <div className="tool-buttons">
                 <button onClick={() => rotate(-90)}>↶ <span>Putar kiri</span></button>
                 <button onClick={() => rotate(90)}>↷ <span>Putar kanan</span></button>
               </div>
             </div>
             <div className="tool-section">
-              <p className="tool-label">CROP RATIO</p>
+              <p className="tool-label">RASIO POTONG</p>
               <div className="ratio-buttons">
                 {(['original', '1:1', '4:5', '16:9'] as CropRatio[]).map((ratio) => (
                   <button key={ratio} className={edit.crop === ratio ? 'selected' : ''} onClick={() => applyEdit({ crop: ratio })}>{ratio === 'original' ? 'Asli' : ratio}</button>
@@ -264,7 +264,7 @@ export default function App() {
         onChooseFile(event.target.files?.[0]);
         event.currentTarget.value = '';
       }} />
-      <footer className="app-footer"><span>KILAU © 2026</span><span>Gratis selamanya · MIT License</span><a href="https://github.com/kemsmahen-2/kilau" target="_blank" rel="noreferrer">Contribute on GitHub ↗</a></footer>
+      <footer className="app-footer"><span>KILAU © 2026</span><span>Gratis selamanya · Lisensi MIT</span><a href="https://github.com/kemsmahen-2/kilau" target="_blank" rel="noreferrer">Contribute on GitHub ↗</a></footer>
     </main>
   );
 }
