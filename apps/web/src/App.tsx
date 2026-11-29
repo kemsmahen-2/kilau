@@ -198,7 +198,16 @@ export default function App() {
                   }}
                 />
               </div>
-              <button className={`compare-button ${showOriginal ? 'active' : ''}`} onMouseDown={() => setShowOriginal(true)} onMouseUp={() => setShowOriginal(false)} onMouseLeave={() => setShowOriginal(false)} onTouchStart={() => setShowOriginal(true)} onTouchEnd={() => setShowOriginal(false)} onClick={() => setShowOriginal((value) => !value)}>
+              <button
+                className={`compare-button ${showOriginal ? 'active' : ''}`}
+                aria-pressed={showOriginal}
+                onPointerDown={() => setShowOriginal(true)}
+                onPointerUp={() => setShowOriginal(false)}
+                onPointerLeave={() => setShowOriginal(false)}
+                onBlur={() => setShowOriginal(false)}
+                onKeyDown={(event) => { if (event.key === ' ' || event.key === 'Enter') setShowOriginal(true); }}
+                onKeyUp={() => setShowOriginal(false)}
+              >
                 {showOriginal ? 'Original' : 'Tahan untuk membandingkan'}
               </button>
             </div>
@@ -251,7 +260,10 @@ export default function App() {
         </section>
       )}
 
-      <input ref={fileInputRef} className="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => onChooseFile(event.target.files?.[0])} />
+      <input ref={fileInputRef} className="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => {
+        onChooseFile(event.target.files?.[0]);
+        event.currentTarget.value = '';
+      }} />
       <footer className="app-footer"><span>KILAU © 2026</span><span>Gratis selamanya · MIT License</span><a href="https://github.com/kemsmahen-2/kilau" target="_blank" rel="noreferrer">Contribute on GitHub ↗</a></footer>
     </main>
   );
