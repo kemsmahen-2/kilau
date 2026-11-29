@@ -11,6 +11,7 @@
 - Before/after comparison.
 - Undo/redo and reset.
 - Export the edited image as PNG at the processed image's pixel dimensions.
+- Installable PWA shell with offline app-shell caching after the first successful visit.
 - Responsive interface for desktop and mobile.
 
 ## Project principles
@@ -47,7 +48,7 @@ pnpm dev
 1. MVP: import, adjustments, rotate, crop ratios, comparison, history and export.
 2. More editing tools: exposure, highlights, shadows, curves, HSL and filters.
 3. Creative tools: layers, text, stickers, collage and background removal.
-4. Local projects, batch editing, accessibility, localization and offline PWA.
+4. Local projects, batch editing, accessibility, localization and expanded offline support.
 5. Optional AI tools and community preset ecosystem.
 
 ## Free hosting
